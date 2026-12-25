@@ -1,0 +1,35 @@
+name: Merge sources
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [merge.py, tests/**, .github/workflows/merge.yml]
+permissions:
+  contents: write
+concurrency:
+  group: merge
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --frozen
+      - run: uv run -m unittest discover tests
+      - run: uv run merge.py
+      - name: Publish when changed
+        run: |
+          git add apps.json mirror/apps.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update sources"
+          git push -q origin HEAD:main
