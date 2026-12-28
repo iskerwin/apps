@@ -8,9 +8,11 @@ Usage: uv run merge.py   (needs `gh` with a token)
 """
 import copy
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +28,10 @@ ASSET = re.compile(r'https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)
 
 class MergeError(Exception):
     pass
+
+
+class PairError(Exception):
+    """The two files may no longer belong together."""
 
 
 def gh(*args):
@@ -46,6 +52,7 @@ def fetch(repo, branch, path):
 def with_digests(versions, read=gh):
     """Add GitHub's SHA256 where the upstream has none; leave out versions whose package was deleted."""
     kept = []
+    builds = set()
     for version in versions:
         if not version.get('sha256'):
             match = ASSET.match(version['downloadURL'])
@@ -61,14 +68,24 @@ def with_digests(versions, read=gh):
             if not digest.startswith('sha256:'):
                 raise MergeError(f'{tag} 的安装包没有 SHA256')
             version = dict(version, sha256=digest.removeprefix('sha256:'))
+        digest = version.get('sha256')
+        if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', digest):
+            raise MergeError('安装包 SHA256 格式错误')
+        key = (str(version['version']), str(version['buildVersion']))
+        if key in builds:
+            raise MergeError('上游包含重复构建')
+        builds.add(key)
         kept.append(version)
     return kept
 
 
 def pick_app(source, bundle, read=gh):
-    app = next((a for a in (source or {}).get('apps', []) if a.get('bundleIdentifier') == bundle), None)
-    if not app:
+    matches = [a for a in (source or {}).get('apps', []) if a.get('bundleIdentifier') == bundle]
+    if len(matches) > 1:
+        raise MergeError(f'上游有多个 {bundle}')
+    if not matches:
         raise MergeError(f'上游的源里没有 {bundle}')
+    app = matches[0]
     versions = with_digests(app.get('versions') or [], read)
     if not versions:
         raise MergeError(f'{bundle} 没有可安装的版本')
@@ -111,15 +128,93 @@ def mirrored_source(source):
     return source
 
 
-def main():
+def current(path):
+    """The bytes of a published file, or None when there is none yet."""
+    for folder in path.parents:
+        if folder == ROOT:
+            break
+        if folder.is_symlink():
+            raise MergeError(f'{folder} 是软链接，会写到别处')
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise MergeError(f'{path} 不是普通文件')
+    return path.read_bytes() if path.exists() else None
+
+
+def staged(path, data):
+    """Write data beside path, ready to be renamed over it."""
+    fd, name = tempfile.mkstemp(prefix=f'.{path.name}.', dir=path.parent)
     try:
+        with os.fdopen(fd, 'wb') as file:
+            file.write(data)
+            file.flush()
+            os.fsync(file.fileno())
+        os.chmod(name, path.stat().st_mode & 0o777 if path.exists() else 0o644)
+    except BaseException:
+        os.unlink(name)
+        raise
+    return Path(name)
+
+
+def write_pair(contents, before):
+    """Replace every file or none. `before` holds what each was when the merge began: one changed since is left alone.
+
+    A failure puts back what was replaced; what cannot be put back stays beside it, and the error
+    says where. Being killed between the two renames is not covered; CI commits nothing then.
+    """
+    new, old, done = {}, {}, []
+
+    def kept(path):
+        return f'（原内容在 {old.pop(path)}）' if path in old else '（原来没有这个文件）'
+
+    try:
+        # before anything is created: a folder may have become a link to somewhere else while the upstreams were read
+        for path in contents:
+            if current(path) != before[path]:
+                raise MergeError(f'{path} 在合并期间被改过')
+        for path, data in contents.items():
+            path.parent.mkdir(exist_ok=True)
+            current(path)
+            new[path] = staged(path, data)
+            if before[path] is not None:
+                old[path] = staged(path, before[path])
+        for path in contents:
+            if current(path) != before[path]:
+                raise MergeError(f'{path} 在合并期间被改过')
+            os.replace(new[path], path)
+            done.append(path)
+    except BaseException as error:
+        stuck = []
+        for path in reversed(done):
+            try:
+                if current(path) != contents[path]:
+                    stuck.append(f'{path} 又被改过，没有动它{kept(path)}')
+                elif path in old:
+                    os.replace(old[path], path)
+                else:
+                    path.unlink()
+            except (OSError, MergeError) as problem:
+                stuck.append(f'{path} 没能恢复：{problem}{kept(path)}')
+        if stuck:
+            raise PairError(f'{error}；{"；".join(stuck)}；两个文件可能不一致，请先核对') from error
+        if isinstance(error, OSError):
+            raise MergeError(f'写入失败：{error}') from error
+        raise
+    finally:
+        for temp in (*new.values(), *old.values()):
+            temp.unlink(missing_ok=True)
+
+
+def main():
+    direct, mirror = ROOT / 'apps.json', ROOT / 'mirror/apps.json'
+    try:
+        before = {path: current(path) for path in (direct, mirror)}
         source = direct_source([pick_app(fetch(repo, branch, path), bundle) for repo, branch, path, bundle in UPSTREAM])
+        write_pair({path: (json.dumps(content, ensure_ascii=False, indent=2) + '\n').encode()
+                    for path, content in ((direct, source), (mirror, mirrored_source(source)))}, before)
     except MergeError as error:
         sys.exit(f'{error}；没有写入，已发布的源保持不变')
-    for path, content in (('apps.json', source), ('mirror/apps.json', mirrored_source(source))):
-        target = ROOT / path
-        target.parent.mkdir(exist_ok=True)
-        target.write_text(json.dumps(content, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    except PairError as error:
+        sys.exit(str(error))
     for app in source['apps']:
         print(app['name'], app['version'], app['versions'][0]['buildVersion'], f'共 {len(app["versions"])} 个版本')
 
