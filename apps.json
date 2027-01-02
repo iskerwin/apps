@@ -17,13 +17,13 @@
       "versions": [
         {
           "version": "1.0.19",
-          "buildVersion": "83.2",
-          "date": "2027-01-02T06:57:56Z",
-          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.2 · native-income-statement de2acfa 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+          "buildVersion": "83.3",
+          "date": "2027-01-02T07:20:26Z",
+          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.3 · native-income-statement b899dda 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
           "downloadURL": "https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa",
-          "size": 13495411,
+          "size": 13496434,
           "minOSVersion": "17.0",
-          "sha256": "8159680f868965c751fbc7d1201acd9092060323cde7ad7192bed518e65878b5"
+          "sha256": "116dea81ffac50f2f6ffde27afc62e5f43ed30f4a6cf998e5976447be6d83ebf"
         },
         {
           "version": "1.0.19",
@@ -225,10 +225,10 @@
         }
       },
       "version": "1.0.19",
-      "versionDate": "2027-01-02T06:57:56Z",
-      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.2 · native-income-statement de2acfa 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+      "versionDate": "2027-01-02T07:20:26Z",
+      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.3 · native-income-statement b899dda 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
       "downloadURL": "https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa",
-      "size": 13495411
+      "size": 13496434
     },
     {
       "name": "Lossless",
