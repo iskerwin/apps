@@ -17,13 +17,13 @@
       "versions": [
         {
           "version": "1.0.19",
-          "buildVersion": "83.7",
-          "date": "2027-01-02T09:46:37Z",
-          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.7 · pinned-names 9400f28 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+          "buildVersion": "83.8",
+          "date": "2027-01-02T10:32:03Z",
+          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.8 · pinned-names 5d650f1 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
           "downloadURL": "https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa",
-          "size": 13579978,
+          "size": 13581981,
           "minOSVersion": "17.0",
-          "sha256": "b8d1fae87ee2a9b7fd15a179ce36c2e1a391d2cc0e98ddc843503765989c14bc"
+          "sha256": "5f0c8b0bd6487cf6683e70fdc6096b81b8c002cb1bdd97c7e881bb2b45cc727f"
         },
         {
           "version": "1.0.19",
@@ -225,10 +225,10 @@
         }
       },
       "version": "1.0.19",
-      "versionDate": "2027-01-02T09:46:37Z",
-      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.7 · pinned-names 9400f28 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+      "versionDate": "2027-01-02T10:32:03Z",
+      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.8 · pinned-names 5d650f1 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
       "downloadURL": "https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa",
-      "size": 13579978
+      "size": 13581981
     },
     {
       "name": "Lossless",
