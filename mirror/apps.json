@@ -17,13 +17,13 @@
       "versions": [
         {
           "version": "1.0.19",
-          "buildVersion": "83.6",
-          "date": "2027-01-02T08:57:28Z",
-          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.6 · native-trial-balance da9fd67 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa?v=1.0.19-83.6",
-          "size": 13568586,
+          "buildVersion": "83.7",
+          "date": "2027-01-02T09:46:37Z",
+          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.7 · pinned-names 9400f28 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa?v=1.0.19-83.7",
+          "size": 13579978,
           "minOSVersion": "17.0",
-          "sha256": "7c9bd781e2a9393b8725fc8549a1e521af3ed0fa76b66308d0268d63af450107"
+          "sha256": "b8d1fae87ee2a9b7fd15a179ce36c2e1a391d2cc0e98ddc843503765989c14bc"
         },
         {
           "version": "1.0.19",
@@ -225,10 +225,10 @@
         }
       },
       "version": "1.0.19",
-      "versionDate": "2027-01-02T08:57:28Z",
-      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.6 · native-trial-balance da9fd67 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
-      "downloadURL": "https://gh-proxy.com/https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa?v=1.0.19-83.6",
-      "size": 13568586
+      "versionDate": "2027-01-02T09:46:37Z",
+      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.7 · pinned-names 9400f28 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+      "downloadURL": "https://gh-proxy.com/https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa?v=1.0.19-83.7",
+      "size": 13579978
     },
     {
       "name": "Lossless",
