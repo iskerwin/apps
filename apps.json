@@ -17,13 +17,13 @@
       "versions": [
         {
           "version": "1.0.19",
-          "buildVersion": "83.4",
-          "date": "2027-01-02T07:58:14Z",
-          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.4 · native-balance-sheet 7545c25 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+          "buildVersion": "83.5",
+          "date": "2027-01-02T08:42:01Z",
+          "localizedDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.5 · native-trial-balance b54ee70 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
           "downloadURL": "https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa",
-          "size": 13563188,
+          "size": 13567925,
           "minOSVersion": "17.0",
-          "sha256": "070398c0ac0c61ce2bb97b3c6aa348e80eb9292afff270aa6aeba215ea8b424f"
+          "sha256": "23f5fc484e0261dae230ba8baeec49b4206e2af303b26190b4776c3553ea34e1"
         },
         {
           "version": "1.0.19",
@@ -225,10 +225,10 @@
         }
       },
       "version": "1.0.19",
-      "versionDate": "2027-01-02T07:58:14Z",
-      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.4 · native-balance-sheet 7545c25 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
+      "versionDate": "2027-01-02T08:42:01Z",
+      "versionDescription": "# Ledger X 1.0.19 预览\n\n版本 1.0.19 · 构建 83.5 · native-trial-balance b54ee70 。\n\n只做了静态检查、工具测试和 Release 编译，没有经过 PR 检查或开发版测试；用于在手机上确认修复效果，不能转正。合并后的开发版构建号更大，会直接覆盖安装。",
       "downloadURL": "https://github.com/iskerwin/ledger-x/releases/download/preview/Ledger.ipa",
-      "size": 13563188
+      "size": 13567925
     },
     {
       "name": "Lossless",
